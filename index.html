@@ -685,9 +685,9 @@ button {
     <a href="#contact" class="contact-link" data-de="Kontakt ↗" data-en="Contact ↗">Kontakt ↗</a>
 
     <div class="language-switch" aria-label="Language selection">
-      <button type="button" class="lang-btn active" data-lang="de" aria-label="Deutsch">DE</button>
+      <button type="button" class="lang-btn active" data-lang="de" aria-label="Deutsch" aria-pressed="true">DE</button>
       <span>|</span>
-      <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
     </div>
 
   </nav>
@@ -746,12 +746,10 @@ button {
     </p>
 
     <div class="showreel-frame">
-
       <video controls playsinline preload="metadata" poster="hero.png">
         <source src="showreel.mp4" type="video/mp4">
         Dein Browser unterstützt dieses Video nicht.
       </video>
-
     </div>
 
     <div class="showreel-caption">
@@ -763,7 +761,7 @@ button {
 
 </section>
 
-<!-- PORTFOLIO -->
+<!-- PORTFOLIO: EXACTLY FOUR AREAS -->
 
 <section class="section portfolio" id="work">
 
@@ -778,33 +776,39 @@ button {
       </h2>
 
       <p class="section-intro"
-         data-de="Ausgewählte Projekte aus den Bereichen Commercial, Real Estate und Events."
-         data-en="Selected projects across commercial, real estate and event production.">
-        Ausgewählte Projekte aus den Bereichen Commercial, Real Estate und Events.
+         data-de="Ausgewählte Projekte aus den Bereichen Real Estate, Commercial, Events und Creative."
+         data-en="Selected projects across real estate, commercial, events and creative work.">
+        Ausgewählte Projekte aus den Bereichen Real Estate, Commercial, Events und Creative.
       </p>
 
     </div>
 
     <div class="project-grid">
 
+      <!-- 01 REAL ESTATE -->
+
       <article class="project-card">
-  <div class="project-image">
-    <img src="Modernes Haus im Abendlicht.png" alt="Modernes Haus im Abendlicht">
-  </div>
-  <div class="project-info">
-    <div>
-      <p class="project-category">01 / REAL ESTATE</p>
-      <h3 class="project-title" data-de="Raum. Architektur. Atmosphäre." data-en="Space. Architecture. Atmosphere.">
-        Raum. Architektur. Atmosphäre.
-      </h3>
-    </div>
-  </div>
-</article>
+        <div class="project-image">
+          <img src="Modernes Haus im Abendlicht.png" alt="Modernes Haus im Abendlicht">
+        </div>
+
+        <div class="project-info">
+          <div>
+            <p class="project-category">01 / REAL ESTATE</p>
+            <h3 class="project-title" data-de="Raum. Architektur. Atmosphäre." data-en="Space. Architecture. Atmosphere.">
+              Raum. Architektur. Atmosphäre.
+            </h3>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 COMMERCIAL -->
 
       <article class="project-card">
         <div class="project-image">
           <img src="Commercial Set Up.jpeg" alt="Commercial production setup">
         </div>
+
         <div class="project-info">
           <div>
             <p class="project-category">02 / COMMERCIAL</p>
@@ -815,10 +819,13 @@ button {
         </div>
       </article>
 
+      <!-- 03 EVENTS -->
+
       <article class="project-card">
         <div class="project-image">
           <img src="project-event.jpg" alt="Live event production">
         </div>
+
         <div class="project-info">
           <div>
             <p class="project-category">03 / EVENTS</p>
@@ -829,10 +836,13 @@ button {
         </div>
       </article>
 
+      <!-- 04 CREATIVE -->
+
       <article class="project-card">
         <div class="project-image">
           <img src="Creative solution.jpeg" alt="Creative concept and visual solution">
         </div>
+
         <div class="project-info">
           <div>
             <p class="project-category">04 / CREATIVE</p>
