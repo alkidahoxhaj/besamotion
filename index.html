@@ -5,14 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#202b27">
-
 <meta name="description" content="BESA MOTION — Independent Creative Studio für Filmproduktion, visuelles Storytelling und kreative Marketingkonzepte.">
 
 <title>BESA MOTION — Independent Creative Studio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -51,6 +49,10 @@ img, video {
   max-width: 100%;
 }
 
+button {
+  font-family: inherit;
+}
+
 /* NAVIGATION */
 
 .site-header {
@@ -83,7 +85,7 @@ img, video {
 .nav {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 25px;
   font-size: 11px;
   letter-spacing: .08em;
 }
@@ -101,6 +103,34 @@ img, video {
   padding: 12px 19px;
 }
 
+.language-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 5px;
+  font-size: 11px;
+  color: var(--sage);
+}
+
+.lang-btn {
+  background: none;
+  border: none;
+  color: var(--sage);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 5px 2px;
+  transition: color .2s;
+}
+
+.lang-btn:hover,
+.lang-btn.active {
+  color: var(--ivory);
+}
+
+.lang-btn.active {
+  font-weight: 700;
+}
+
 /* HERO */
 
 .hero {
@@ -109,13 +139,8 @@ img, video {
   display: flex;
   align-items: center;
   isolation: isolate;
-
   background:
-    linear-gradient(
-      90deg,
-      rgba(21,30,26,.88),
-      rgba(21,30,26,.35)
-    ),
+    linear-gradient(90deg, rgba(21,30,26,.88), rgba(21,30,26,.35)),
     url('hero.png') center/cover no-repeat;
 }
 
@@ -315,15 +340,6 @@ img, video {
   font-size: 29px;
   font-weight: 400;
   margin: 0;
-}
-
-.project-arrow {
-  font-size: 23px;
-  transition: transform .3s;
-}
-
-.project-card:hover .project-arrow {
-  transform: translate(4px,-4px);
 }
 
 /* ABOUT */
@@ -549,10 +565,9 @@ img, video {
   letter-spacing: .05em;
 }
 
-/* MOBILE */
+/* RESPONSIVE */
 
 @media(max-width: 800px) {
-
   .site-header {
     padding: 22px 6vw;
   }
@@ -587,7 +602,6 @@ img, video {
 }
 
 @media(max-width: 600px) {
-
   .site-header {
     align-items: flex-start;
     flex-wrap: wrap;
@@ -596,7 +610,12 @@ img, video {
   .nav {
     width: 100%;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .language-switch {
+    margin-left: 0;
   }
 
   .hero-content {
@@ -644,7 +663,6 @@ img, video {
     transition-duration: .01ms !important;
   }
 }
-
 </style>
 </head>
 
@@ -660,14 +678,21 @@ img, video {
   </a>
 
   <nav class="nav" aria-label="Main navigation">
-    <a href="#work">Projekte</a>
-    <a href="#about">Über uns</a>
-    <a href="#services">Leistungen</a>
-    <a href="#contact" class="contact-link">Kontakt ↗</a>
+
+    <a href="#work" data-de="Projekte" data-en="Projects">Projekte</a>
+    <a href="#about" data-de="Über uns" data-en="About">Über uns</a>
+    <a href="#services" data-de="Leistungen" data-en="Services">Leistungen</a>
+    <a href="#contact" class="contact-link" data-de="Kontakt ↗" data-en="Contact ↗">Kontakt ↗</a>
+
+    <div class="language-switch" aria-label="Language selection">
+      <button type="button" class="lang-btn active" data-lang="de" aria-label="Deutsch">DE</button>
+      <span>|</span>
+      <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+    </div>
+
   </nav>
 
 </header>
-
 
 <!-- HERO -->
 
@@ -675,36 +700,32 @@ img, video {
 
   <div class="hero-content">
 
-    <p class="eyebrow">
-      INDEPENDENT CREATIVE STUDIO
+    <p class="eyebrow" data-de="UNABHÄNGIGES CREATIVE STUDIO · MÜNCHEN" data-en="INDEPENDENT CREATIVE STUDIO · MUNICH">
+      UNABHÄNGIGES CREATIVE STUDIO · MÜNCHEN
     </p>
 
-    <h1>
-      Ein Versprechen,<br>
-      das man sehen kann.
+    <h1 data-de-html="Ein Versprechen,<br>das man sehen kann." data-en-html="A vision<br>made visible.">
+      Ein Versprechen,<br>das man sehen kann.
     </h1>
 
-    <p class="hero-description">
-      Wir verbinden visuelle Produktion, kreative Konzepte
-      und strategisches Denken, um Marken und Geschichten
-      sichtbar zu machen.
+    <p class="hero-description"
+       data-de="Wir verbinden visuelle Produktion, kreative Konzepte und strategisches Denken, um Marken und Geschichten sichtbar zu machen."
+       data-en="We bring together visual production, creative concepts and strategic thinking to make brands and stories stand out.">
+      Wir verbinden visuelle Produktion, kreative Konzepte und strategisches Denken, um Marken und Geschichten sichtbar zu machen.
     </p>
 
     <a class="button" href="#showreel">
-      UNSEREN FILM ENTDECKEN <span>→</span>
+      <span data-de="UNSEREN FILM ENTDECKEN" data-en="EXPLORE OUR SHOWREEL">UNSEREN FILM ENTDECKEN</span>
+      <span>→</span>
     </a>
 
   </div>
 
-  <a href="#showreel" class="scroll-note">
-    SCROLLEN ↓
-  </a>
+  <a href="#showreel" class="scroll-note" data-de="SCROLLEN ↓" data-en="SCROLL ↓">SCROLLEN ↓</a>
 
 </section>
 
-
 <main>
-
 
 <!-- SHOWREEL -->
 
@@ -712,29 +733,23 @@ img, video {
 
   <div class="section-inner">
 
-    <p class="section-label">
-      01 / SHOWREEL
-    </p>
+    <p class="section-label">01 / SHOWREEL</p>
 
-    <h2 class="section-title">
-      Our perspective.<br>
-      In motion.
+    <h2 class="section-title" data-de-html="Unsere Perspektive.<br>In Bewegung." data-en-html="Our perspective.<br>In motion.">
+      Unsere Perspektive.<br>In Bewegung.
     </h2>
 
-    <p class="section-intro">
-      Ein Einblick in unsere visuelle Welt, unsere Arbeit
-      und die Geschichten, die wir erzählen.
+    <p class="section-intro"
+       data-de="Ein Einblick in unsere visuelle Welt, unsere Arbeit und die Geschichten, die wir erzählen."
+       data-en="A glimpse into our visual world, our work and the stories we bring to life.">
+      Ein Einblick in unsere visuelle Welt, unsere Arbeit und die Geschichten, die wir erzählen.
     </p>
 
     <div class="showreel-frame">
 
-      <video controls playsinline preload="metadata"
-             poster="hero.png">
-
+      <video controls playsinline preload="metadata" poster="hero.png">
         <source src="showreel.mp4" type="video/mp4">
-
         Dein Browser unterstützt dieses Video nicht.
-
       </video>
 
     </div>
@@ -748,7 +763,6 @@ img, video {
 
 </section>
 
-
 <!-- PORTFOLIO -->
 
 <section class="section portfolio" id="work">
@@ -757,134 +771,83 @@ img, video {
 
     <div class="portfolio-header">
 
-      <p class="section-label">
-        02 / SELECTED WORK
-      </p>
+      <p class="section-label">02 / SELECTED WORK</p>
 
-      <h2 class="section-title">
+      <h2 class="section-title" data-de="Geschichten in Bewegung." data-en="Stories in Motion.">
         Geschichten in Bewegung.
       </h2>
 
-      <p class="section-intro">
-        Ausgewählte Projekte aus den Bereichen
-        Commercial, Real Estate und Events.
+      <p class="section-intro"
+         data-de="Ausgewählte Projekte aus den Bereichen Commercial, Real Estate und Events."
+         data-en="Selected projects across commercial, real estate and event production.">
+        Ausgewählte Projekte aus den Bereichen Commercial, Real Estate und Events.
       </p>
 
     </div>
 
-
     <div class="project-grid">
 
-
-      <a href="#" class="project-card">
-
+      <article class="project-card">
         <div class="project-image">
-          <img src="project-realestate.jpg"
-               alt="Real Estate Film">
+          <img src="project-realestate.jpg" alt="Real Estate Film">
         </div>
-
         <div class="project-info">
-
           <div>
-            <p class="project-category">
-              01 / REAL ESTATE
-            </p>
-
-            <h3 class="project-title">
+            <p class="project-category">01 / REAL ESTATE</p>
+            <h3 class="project-title" data-de="Raum. Architektur. Atmosphäre." data-en="Space. Architecture. Atmosphere.">
               Raum. Architektur. Atmosphäre.
             </h3>
           </div>
-
-          <span class="project-arrow">↗</span>
-
         </div>
+      </article>
 
-      </a>
-
-
-      <a href="#" class="project-card">
-
+      <article class="project-card">
         <div class="project-image">
-          <img src="project-commercial.jpg"
-               alt="Commercial film">
+          <img src="project-commercial.jpg" alt="Commercial film">
         </div>
-
         <div class="project-info">
-
           <div>
-            <p class="project-category">
-              02 / COMMERCIAL
-            </p>
-
-            <h3 class="project-title">
-              Brands & Stories.
+            <p class="project-category">02 / COMMERCIAL</p>
+            <h3 class="project-title" data-de="Marken & Geschichten." data-en="Brands & Stories.">
+              Marken & Geschichten.
             </h3>
           </div>
-
-          <span class="project-arrow">↗</span>
-
         </div>
+      </article>
 
-      </a>
-
-
-      <a href="#" class="project-card">
-
+      <article class="project-card">
         <div class="project-image">
-          <img src="project-event.jpg"
-               alt="Live event production">
+          <img src="project-event.jpg" alt="Live event production">
         </div>
-
         <div class="project-info">
-
           <div>
-            <p class="project-category">
-              03 / EVENTS
-            </p>
-
-            <h3 class="project-title">
-              Moments in Motion.
+            <p class="project-category">03 / EVENTS</p>
+            <h3 class="project-title" data-de="Momente in Bewegung." data-en="Moments in Motion.">
+              Momente in Bewegung.
             </h3>
           </div>
-
-          <span class="project-arrow">↗</span>
-
         </div>
+      </article>
 
-      </a>
-
-
-      <a href="#" class="project-card">
-
+      <article class="project-card">
         <div class="project-image">
-          <img src="project-creative.jpg"
-               alt="Creative campaign concept">
+          <img src="project-creative.jpg" alt="Creative campaign concept">
         </div>
-
         <div class="project-info">
-
           <div>
-            <p class="project-category">
-              04 / CREATIVE
-            </p>
-
-            <h3 class="project-title">
-              Ideas into Impact.
+            <p class="project-category">04 / CREATIVE</p>
+            <h3 class="project-title" data-de="Ideen mit Wirkung." data-en="Ideas into Impact.">
+              Ideen mit Wirkung.
             </h3>
           </div>
-
-          <span class="project-arrow">↗</span>
-
         </div>
-
-      </a>
+      </article>
 
     </div>
 
   </div>
 
 </section>
-
 
 <!-- ABOUT -->
 
@@ -892,65 +855,53 @@ img, video {
 
   <div class="section-inner about-layout">
 
-
     <div>
 
-      <p class="section-label">
-        03 / WHO WE ARE
+      <p class="section-label" data-de="03 / DAS STUDIO" data-en="03 / THE STUDIO">
+        03 / DAS STUDIO
       </p>
 
-      <h2 class="section-title">
-        Beyond the<br>
-        visuals.
+      <h2 class="section-title" data-de-html="Mehr als<br>nur visuell." data-en-html="Beyond the<br>visuals.">
+        Mehr als<br>nur visuell.
       </h2>
 
-      <p class="about-description">
-
-        BESA MOTION ist ein unabhängiges Creative Studio,
-        das visuelle Produktion mit kreativem und
-        strategischem Denken verbindet.
-
-        <br><br>
-
-        Wir arbeiten an der Schnittstelle von Film,
-        Fotografie und Marketing und entwickeln
-        kreative Konzepte, die Marken und Geschichten
-        sichtbar machen.
+      <p class="about-description"
+         data-de-html="BESA MOTION ist ein unabhängiges Creative Studio, das visuelle Produktion mit kreativem und strategischem Denken verbindet.<br><br>Wir arbeiten an der Schnittstelle von Film, Fotografie und Marketing und entwickeln kreative Konzepte, die Marken und Geschichten sichtbar machen.<br><br>Von der ersten Idee bis zum finalen Ergebnis legen wir Wert auf persönliche Zusammenarbeit, einen klaren kreativen Ansatz und eine bewusste visuelle Sprache."
+         data-en-html="BESA MOTION is an independent creative studio bringing visual production together with creative and strategic thinking.<br><br>Working at the intersection of film, photography and marketing, we develop creative concepts that make brands and stories stand out.<br><br>From the first idea to the final result, we value personal collaboration, a clear creative approach and a considered visual language.">
+        BESA MOTION ist ein unabhängiges Creative Studio, das visuelle Produktion mit kreativem und strategischem Denken verbindet.
 
         <br><br>
 
-        Von der ersten Idee bis zum finalen Ergebnis
-        legen wir Wert auf eine persönliche Zusammenarbeit,
-        einen klaren kreativen Ansatz und eine bewusste
-        visuelle Sprache.
+        Wir arbeiten an der Schnittstelle von Film, Fotografie und Marketing und entwickeln kreative Konzepte, die Marken und Geschichten sichtbar machen.
 
+        <br><br>
+
+        Von der ersten Idee bis zum finalen Ergebnis legen wir Wert auf persönliche Zusammenarbeit, einen klaren kreativen Ansatz und eine bewusste visuelle Sprache.
       </p>
 
     </div>
 
-
     <div class="about-visual">
 
-      <span class="about-visual-label">
-        OUR PHILOSOPHY
+      <span class="about-visual-label" data-de="UNSERE PHILOSOPHIE" data-en="OUR PHILOSOPHY">
+        UNSERE PHILOSOPHIE
       </span>
 
-      <div class="about-visual-title">
-        Creative thinking.<br>
-        Meaningful visuals.<br>
-        Lasting impressions.
+      <div class="about-visual-title"
+           data-de-html="Kreatives Denken.<br>Bedeutungsvolle Bilder.<br>Bleibende Eindrücke."
+           data-en-html="Creative thinking.<br>Meaningful visuals.<br>Lasting impressions.">
+        Kreatives Denken.<br>
+        Bedeutungsvolle Bilder.<br>
+        Bleibende Eindrücke.
       </div>
 
-      <span class="about-visual-footer">
-        BESA MOTION · EST. 2026
-      </span>
+      <span class="about-visual-footer">BESA MOTION · EST. 2026</span>
 
     </div>
 
   </div>
 
 </section>
-
 
 <!-- SERVICES -->
 
@@ -958,79 +909,69 @@ img, video {
 
   <div class="section-inner">
 
-    <p class="section-label">
-      04 / WHAT WE DO
+    <p class="section-label" data-de="04 / UNSERE LEISTUNGEN" data-en="04 / WHAT WE DO">
+      04 / UNSERE LEISTUNGEN
     </p>
 
-    <h2 class="section-title">
-      Creative thinking.<br>
-      Visual execution.
+    <h2 class="section-title" data-de-html="Kreatives Denken.<br>Visuelle Umsetzung." data-en-html="Creative thinking.<br>Visual execution.">
+      Kreatives Denken.<br>Visuelle Umsetzung.
     </h2>
 
-    <p class="section-intro">
-      Von der ersten Idee bis zur finalen Umsetzung:
-      Wir verbinden Strategie, Kreativität und Produktion.
+    <p class="section-intro"
+       data-de="Von der ersten Idee bis zur finalen Umsetzung: Wir verbinden Strategie, Kreativität und Produktion."
+       data-en="From the first idea to the final execution, we bring strategy, creativity and production together.">
+      Von der ersten Idee bis zur finalen Umsetzung: Wir verbinden Strategie, Kreativität und Produktion.
     </p>
-
 
     <div class="service-grid">
 
-
       <div class="service-card">
 
-        <span class="service-number">
-          01 / VISUAL PRODUCTION
-        </span>
+        <span class="service-number">01 / VISUAL PRODUCTION</span>
 
         <h3>Visual Production</h3>
 
-        <p>
-          Wir übersetzen Geschichten, Marken und Erlebnisse
-          in bewegte und statische Bilder.
+        <p data-de="Wir übersetzen Geschichten, Marken und Erlebnisse in bewegte und statische Bilder."
+           data-en="We translate stories, brands and experiences into moving and still images.">
+          Wir übersetzen Geschichten, Marken und Erlebnisse in bewegte und statische Bilder.
         </p>
 
         <ul class="service-list">
-          <li>Commercial Film Production</li>
-          <li>Real Estate & Architecture Films</li>
-          <li>Event & Concert Filming</li>
-          <li>Photography</li>
-          <li>Video Editing & Post-Production</li>
+          <li data-de="Werbe- und Markenfilmproduktion" data-en="Commercial & Brand Film Production">Werbe- und Markenfilmproduktion</li>
+          <li data-de="Immobilien- und Architekturfilme" data-en="Real Estate & Architecture Films">Immobilien- und Architekturfilme</li>
+          <li data-de="Event- und Konzertfilmproduktion" data-en="Event & Concert Filming">Event- und Konzertfilmproduktion</li>
+          <li data-de="Fotografie" data-en="Photography">Fotografie</li>
+          <li data-de="Videoschnitt und Postproduktion" data-en="Video Editing & Post-Production">Videoschnitt und Postproduktion</li>
         </ul>
 
       </div>
-
 
       <div class="service-card">
 
-        <span class="service-number">
-          02 / CREATIVE STRATEGY
-        </span>
+        <span class="service-number">02 / CREATIVE STRATEGY</span>
 
         <h3>Creative Strategy</h3>
 
-        <p>
-          Wir entwickeln kreative Konzepte und
-          Kommunikationsansätze, die Marken eine klare
-          visuelle und strategische Richtung geben.
+        <p data-de="Wir entwickeln kreative Konzepte und Kommunikationsansätze, die Marken eine klare visuelle und strategische Richtung geben."
+           data-en="We develop creative concepts and communication approaches that give brands a clear visual and strategic direction.">
+          Wir entwickeln kreative Konzepte und Kommunikationsansätze, die Marken eine klare visuelle und strategische Richtung geben.
         </p>
 
         <ul class="service-list">
-          <li>Brand & Marketing Strategy</li>
-          <li>Creative Concepts & Campaigns</li>
-          <li>Content Strategy</li>
-          <li>Social Media Communication</li>
-          <li>Brand Storytelling</li>
+          <li data-de="Marken- und Marketingstrategie" data-en="Brand & Marketing Strategy">Marken- und Marketingstrategie</li>
+          <li data-de="Kreative Konzepte und Kampagnen" data-en="Creative Concepts & Campaigns">Kreative Konzepte und Kampagnen</li>
+          <li data-de="Content-Strategie" data-en="Content Strategy">Content-Strategie</li>
+          <li data-de="Social-Media-Kommunikation" data-en="Social Media Communication">Social-Media-Kommunikation</li>
+          <li data-de="Marken-Storytelling" data-en="Brand Storytelling">Marken-Storytelling</li>
         </ul>
 
       </div>
-
 
     </div>
 
   </div>
 
 </section>
-
 
 <!-- APPROACH -->
 
@@ -1038,98 +979,75 @@ img, video {
 
   <div class="section-inner approach-layout">
 
-
     <div>
 
-      <p class="section-label">
-        05 / OUR APPROACH
+      <p class="section-label" data-de="05 / UNSER ANSATZ" data-en="05 / OUR APPROACH">
+        05 / UNSER ANSATZ
       </p>
 
-      <h2 class="section-title">
-        From idea<br>
-        to impact.
+      <h2 class="section-title" data-de-html="Von der Idee<br>zur Wirkung." data-en-html="From idea<br>to impact.">
+        Von der Idee<br>zur Wirkung.
       </h2>
 
-      <p class="approach-text">
-        Jedes Projekt beginnt mit einer Idee.
-        Wir hören zu, entwickeln ein Konzept und
-        verwandeln es in eine visuelle Erfahrung.
-
-        Dabei steht nicht nur das Ergebnis im Mittelpunkt,
-        sondern auch die Geschichte dahinter.
+      <p class="approach-text"
+         data-de="Jedes Projekt beginnt mit einer Idee. Wir hören zu, entwickeln ein Konzept und verwandeln es in eine visuelle Erfahrung. Dabei steht nicht nur das Ergebnis im Mittelpunkt, sondern auch die Geschichte dahinter."
+         data-en="Every project starts with an idea. We listen, develop a concept and turn it into a visual experience. For us, it's not only about the final result, but also the story behind it.">
+        Jedes Projekt beginnt mit einer Idee. Wir hören zu, entwickeln ein Konzept und verwandeln es in eine visuelle Erfahrung. Dabei steht nicht nur das Ergebnis im Mittelpunkt, sondern auch die Geschichte dahinter.
       </p>
 
     </div>
 
-
     <div class="approach-steps">
 
-
       <div class="approach-step">
-
         <span>01</span>
-
         <div>
           <h3>Discover</h3>
-          <p>
-            Wir verstehen deine Marke, deine Ziele
-            und deine Vision.
+          <p data-de="Wir verstehen deine Marke, deine Ziele und deine Vision."
+             data-en="We get to know your brand, your goals and your vision.">
+            Wir verstehen deine Marke, deine Ziele und deine Vision.
           </p>
         </div>
-
       </div>
 
-
       <div class="approach-step">
-
         <span>02</span>
-
         <div>
           <h3>Concept</h3>
-          <p>
-            Wir entwickeln Ideen, Strategien
-            und kreative Konzepte.
+          <p data-de="Wir entwickeln Ideen, Strategien und kreative Konzepte."
+             data-en="We develop ideas, strategies and creative concepts.">
+            Wir entwickeln Ideen, Strategien und kreative Konzepte.
           </p>
         </div>
-
       </div>
 
-
       <div class="approach-step">
-
         <span>03</span>
-
         <div>
           <h3>Create</h3>
-          <p>
-            Wir setzen die Idee durch Film,
-            Fotografie und Content um.
+          <p data-de="Wir setzen die Idee durch Film, Fotografie und Content um."
+             data-en="We bring the idea to life through film, photography and content.">
+            Wir setzen die Idee durch Film, Fotografie und Content um.
           </p>
         </div>
-
       </div>
 
-
       <div class="approach-step">
-
         <span>04</span>
-
         <div>
           <h3>Deliver</h3>
-          <p>
+          <p data-de="Wir bringen das Ergebnis zu deiner Zielgruppe."
+             data-en="We bring the final result to your audience.">
             Wir bringen das Ergebnis zu deiner Zielgruppe.
           </p>
         </div>
-
       </div>
-
 
     </div>
 
   </div>
 
 </section>
-
 
 <!-- CONTACT -->
 
@@ -1137,35 +1055,29 @@ img, video {
 
   <div class="section-inner">
 
-    <p class="section-label">
-      06 / LET'S WORK TOGETHER
-    </p>
+    <p class="section-label">06 / LET'S WORK TOGETHER</p>
 
-    <h2 class="section-title">
+    <h2 class="section-title"
+        data-de="Gemeinsam etwas bewegen."
+        data-en="Let's create something meaningful.">
       Gemeinsam etwas bewegen.
     </h2>
 
-    <p>
-      Du hast eine Idee oder ein Projekt im Kopf?
-      Lass uns darüber sprechen.
+    <p data-de="Du hast eine Idee oder ein Projekt im Kopf? Lass uns darüber sprechen."
+       data-en="Have an idea or a project in mind? Let's talk about it.">
+      Du hast eine Idee oder ein Projekt im Kopf? Lass uns darüber sprechen.
     </p>
 
-    <!-- Replace with your actual email address -->
-
-    <a class="button button-filled"
-       href="mailto:hello@besamotion.com">
-
-      PROJEKT ANFRAGEN <span>↗</span>
-
+    <a class="button button-filled" href="mailto:hello@besamotion.com">
+      <span data-de="PROJEKT ANFRAGEN" data-en="LET'S TALK ABOUT YOUR PROJECT">PROJEKT ANFRAGEN</span>
+      <span>↗</span>
     </a>
 
   </div>
 
 </section>
 
-
 </main>
-
 
 <!-- FOOTER -->
 
@@ -1173,19 +1085,74 @@ img, video {
 
   <span>
     © <span id="year"></span> BESA MOTION.
-    Alle Rechte vorbehalten.
+    <span data-de="Alle Rechte vorbehalten." data-en="All rights reserved.">Alle Rechte vorbehalten.</span>
   </span>
 
-  <span>
-    INDEPENDENT CREATIVE STUDIO
+  <span data-de="UNABHÄNGIGES CREATIVE STUDIO" data-en="INDEPENDENT CREATIVE STUDIO">
+    UNABHÄNGIGES CREATIVE STUDIO
   </span>
 
 </footer>
 
-
 <script>
+/* CURRENT YEAR */
+
 document.getElementById('year').textContent =
   new Date().getFullYear();
+
+/* LANGUAGE SWITCHER */
+
+function setLanguage(lang) {
+
+  if (lang !== 'de' && lang !== 'en') {
+    lang = 'de';
+  }
+
+  document.documentElement.lang = lang;
+
+  // Translate normal text
+  document.querySelectorAll('[data-de][data-en]').forEach(element => {
+    element.textContent = element.getAttribute('data-' + lang);
+  });
+
+  // Translate content containing HTML line breaks
+  document.querySelectorAll('[data-de-html][data-en-html]').forEach(element => {
+    element.innerHTML = element.getAttribute('data-' + lang + '-html');
+  });
+
+  // Update active language button
+  document.querySelectorAll('.lang-btn').forEach(button => {
+    const active = button.dataset.lang === lang;
+
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', active);
+  });
+
+  // Remember language preference
+  try {
+    localStorage.setItem('besa-language', lang);
+  } catch (error) {
+    // The website still works if browser storage is unavailable.
+  }
+}
+
+// Language button clicks
+document.querySelectorAll('.lang-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    setLanguage(button.dataset.lang);
+  });
+});
+
+// Load saved language, otherwise use German
+let savedLanguage = 'de';
+
+try {
+  savedLanguage = localStorage.getItem('besa-language') || 'de';
+} catch (error) {
+  savedLanguage = 'de';
+}
+
+setLanguage(savedLanguage);
 </script>
 
 </body>
