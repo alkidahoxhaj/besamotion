@@ -156,6 +156,24 @@ button { font-family: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+/* aligned service cards */
+.service-grid { gap: 0 1px; }
+.service-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+.service-card h3, .service-card p, .service-dropdown { align-self: start; }
+
+/* approach timeline */
+.approach-layout { grid-template-columns: 1fr; gap: 60px; }
+.approach-text { max-width: 620px; }
+.approach-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 0; border: 0; }
+.approach-step { display: block; position: relative; border: 0; border-top: 1px solid var(--sage); padding: 28px 30px 0 0; }
+.approach-step::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--sage); }
+.approach-step h3 { margin-top: 12px; }
+@media(max-width: 800px) { .approach-steps { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width: 600px) {
+  .approach-steps { grid-template-columns: 1fr; }
+  .service-grid { grid-template-columns: 1fr; }
+  .service-card + .service-card { border-top: 1px solid var(--line); }
+}
 </style>
 </head>
 
@@ -202,24 +220,24 @@ button { font-family: inherit; }
 <section class="section portfolio" id="work">
   <div class="section-inner">
     <div class="portfolio-header">
-      <p class="section-label">01 / SELECTED WORK</p>
+      <p class="section-label" data-de="01 / AUSGEWÄHLTE PROJEKTE" data-en="01 / SELECTED WORK">01 / AUSGEWÄHLTE PROJEKTE</p>
       <h2 class="section-title" data-de="Geschichten in Bewegung." data-en="Stories in Motion.">Geschichten in Bewegung.</h2>
       <p class="section-intro"
-         data-de="Ausgewählte Projekte aus den Bereichen Real Estate, Commercial, Events und Creative."
-         data-en="Selected projects across real estate, commercial, events and creative work.">Ausgewählte Projekte aus den Bereichen Real Estate, Commercial, Events und Creative.</p>
+         data-de="Ausgewählte Projekte aus den Bereichen Immobilien, Werbung, Events und Kreation."
+         data-en="Selected projects across real estate, commercial, events and creative work.">Ausgewählte Projekte aus den Bereichen Immobilien, Werbung, Events und Kreation.</p>
     </div>
     <div class="project-grid">
       <article class="project-card">
         <div class="project-image"><img src="Modernes%20Haus%20im%20Abendlicht.png" alt="Modernes Haus im Abendlicht"></div>
         <div class="project-info"><div>
-          <p class="project-category">01 / REAL ESTATE</p>
+          <p class="project-category" data-de="01 / IMMOBILIEN" data-en="01 / REAL ESTATE">01 / IMMOBILIEN</p>
           <h3 class="project-title" data-de="Raum. Architektur. Atmosphäre." data-en="Space. Architecture. Atmosphere.">Raum. Architektur. Atmosphäre.</h3>
         </div></div>
       </article>
       <article class="project-card">
         <div class="project-image"><img src="Golden%20Perfume%20in%20Sunlit%20Shadows.png" alt="Cinematic commercial product photography"></div>
         <div class="project-info"><div>
-          <p class="project-category">02 / COMMERCIAL</p>
+          <p class="project-category" data-de="02 / WERBUNG" data-en="02 / COMMERCIAL">02 / WERBUNG</p>
           <h3 class="project-title" data-de="Marken &amp; Geschichten." data-en="Brands &amp; Stories.">Marken &amp; Geschichten.</h3>
         </div></div>
       </article>
@@ -233,7 +251,7 @@ button { font-family: inherit; }
       <article class="project-card">
         <div class="project-image"><img src="Cinematic%20Creative%20Moodboard%20Workspace.png" alt="Creative direction and brand strategy"></div>
         <div class="project-info"><div>
-          <p class="project-category">04 / CREATIVE</p>
+          <p class="project-category" data-de="04 / KREATION" data-en="04 / CREATIVE">04 / KREATION</p>
           <h3 class="project-title" data-de="Ideen mit Wirkung." data-en="Ideas into Impact.">Ideen mit Wirkung.</h3>
         </div></div>
       </article>
@@ -269,8 +287,8 @@ button { font-family: inherit; }
        data-en="From the first idea to the final execution, we bring strategy, creativity and production together.">Von der ersten Idee bis zur finalen Umsetzung: Wir verbinden Strategie, Kreativität und Produktion.</p>
     <div class="service-grid">
       <div class="service-card">
-        <span class="service-number">01 / VISUAL PRODUCTION</span>
-        <h3>Visual Production</h3>
+        <span class="service-number" data-de="01 / VISUELLE PRODUKTION" data-en="01 / VISUAL PRODUCTION">01 / VISUELLE PRODUKTION</span>
+        <h3 data-de="Visuelle Produktion" data-en="Visual Production">Visuelle Produktion</h3>
         <p data-de="Wir übersetzen Geschichten, Marken und Erlebnisse in bewegte und statische Bilder." data-en="We translate stories, brands and experiences into moving and still images.">Wir übersetzen Geschichten, Marken und Erlebnisse in bewegte und statische Bilder.</p>
         <details class="service-dropdown">
           <summary data-de="Leistungen ansehen" data-en="View services">Leistungen ansehen</summary>
@@ -284,8 +302,8 @@ button { font-family: inherit; }
         </details>
       </div>
       <div class="service-card">
-        <span class="service-number">02 / CREATIVE STRATEGY</span>
-        <h3>Creative Strategy</h3>
+        <span class="service-number" data-de="02 / KREATIVSTRATEGIE" data-en="02 / CREATIVE STRATEGY">02 / KREATIVSTRATEGIE</span>
+        <h3 data-de="Kreativstrategie" data-en="Creative Strategy">Kreativstrategie</h3>
         <p data-de="Wir entwickeln kreative Konzepte und Kommunikationsansätze, die Marken eine klare visuelle und strategische Richtung geben." data-en="We develop creative concepts and communication approaches that give brands a clear visual and strategic direction.">Wir entwickeln kreative Konzepte und Kommunikationsansätze, die Marken eine klare visuelle und strategische Richtung geben.</p>
         <details class="service-dropdown">
           <summary data-de="Leistungen ansehen" data-en="View services">Leistungen ansehen</summary>
@@ -314,19 +332,19 @@ button { font-family: inherit; }
     </div>
     <div class="approach-steps">
       <div class="approach-step"><span>01</span><div>
-        <h3>Discover</h3>
+        <h3 data-de="Verstehen" data-en="Discover">Verstehen</h3>
         <p data-de="Wir verstehen deine Marke, deine Ziele und deine Vision." data-en="We get to know your brand, your goals and your vision.">Wir verstehen deine Marke, deine Ziele und deine Vision.</p>
       </div></div>
       <div class="approach-step"><span>02</span><div>
-        <h3>Concept</h3>
+        <h3 data-de="Konzipieren" data-en="Concept">Konzipieren</h3>
         <p data-de="Wir entwickeln Ideen, Strategien und kreative Konzepte." data-en="We develop ideas, strategies and creative concepts.">Wir entwickeln Ideen, Strategien und kreative Konzepte.</p>
       </div></div>
       <div class="approach-step"><span>03</span><div>
-        <h3>Create</h3>
+        <h3 data-de="Gestalten" data-en="Create">Gestalten</h3>
         <p data-de="Wir setzen die Idee durch Film, Fotografie und Content um." data-en="We bring the idea to life through film, photography and content.">Wir setzen die Idee durch Film, Fotografie und Content um.</p>
       </div></div>
       <div class="approach-step"><span>04</span><div>
-        <h3>Deliver</h3>
+        <h3 data-de="Liefern" data-en="Deliver">Liefern</h3>
         <p data-de="Wir bringen das Ergebnis zu deiner Zielgruppe." data-en="We bring the final result to your audience.">Wir bringen das Ergebnis zu deiner Zielgruppe.</p>
       </div></div>
     </div>
@@ -336,7 +354,7 @@ button { font-family: inherit; }
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="section-inner">
-    <p class="section-label">05 / LET'S WORK TOGETHER</p>
+    <p class="section-label" data-de="05 / LASS UNS ZUSAMMENARBEITEN" data-en="05 / LET'S WORK TOGETHER">05 / LASS UNS ZUSAMMENARBEITEN</p>
     <h2 class="section-title" data-de="Gemeinsam etwas bewegen." data-en="Let's create something meaningful.">Gemeinsam etwas bewegen.</h2>
     <p data-de="Du hast eine Idee oder ein Projekt im Kopf? Lass uns darüber sprechen." data-en="Have an idea or a project in mind? Let's talk about it.">Du hast eine Idee oder ein Projekt im Kopf? Lass uns darüber sprechen.</p>
     <a class="button button-filled open-popup" href="mailto:info@besamotion.de">
