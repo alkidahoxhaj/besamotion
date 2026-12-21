@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Impressum — BESA MOTION</title>
+
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --forest: #202b27;
+            --ivory: #e9e2d4;
+            --sage: #a5a18f;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--forest);
+            color: var(--ivory);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        header {
+            padding: 30px 7vw;
+            border-bottom: 1px solid rgba(233,226,212,.18);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 11px;
+            letter-spacing: .3em;
+            text-decoration: none;
+            color: var(--ivory);
+        }
+
+        .brand img {
+            height: 43px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 80px 7vw 120px;
+        }
+
+        .label {
+            font-size: 10px;
+            letter-spacing: .35em;
+            color: var(--sage);
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 8vw, 85px);
+            font-weight: 400;
+            margin: 20px 0 45px;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 400;
+            margin-top: 35px;
+        }
+
+        p {
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        a {
+            color: var(--ivory);
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 45px;
+            padding: 15px 22px;
+            border: 1px solid var(--sage);
+            font-size: 10px;
+            letter-spacing: .15em;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .back:hover {
+            background: var(--ivory);
+            color: var(--forest);
+        }
+
+        footer {
+            padding: 30px 7vw;
+            border-top: 1px solid rgba(233,226,212,.18);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 10px;
+            color: var(--sage);
+        }
+
+        footer a {
+            color: var(--sage);
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a class="brand" href="index.html">
+        <img src="logo.png" alt="BESA MOTION">
+        <span>BESA MOTION</span>
+    </a>
+</header>
+
+<main>
+
+    <p class="label">BESA MOTION / RECHTLICHES</p>
+
+    <h1>Impressum.</h1>
+
+    <h2>Angaben gemäß § 5 DDG</h2>
+
+    <p>
+        BESA MOTION<br>
+        Inhaber: Ardit Sllamniku<br>
+        bruckenfischerstr. 9<br>
+        81547 München<br>
+        Deutschland
+    </p>
+
+    <h2>Kontakt</h2>
+
+    <p>
+        Telefon: +49 162 1365065<br>
+        E-Mail:
+        <a href="mailto:info@besamotion.de">
+            info@besamotion.de
+        </a>
+    </p>
+
+    <!--
+    Diesen Abschnitt nur ergänzen, wenn eine
+    USt-IdNr. oder W-IdNr. vorhanden ist.
+
+    <h2>Identifikationsnummern</h2>
+    <p>
+        Umsatzsteuer-Identifikationsnummer: [USt-IdNr.]<br>
+        Wirtschafts-Identifikationsnummer: [W-IdNr.]
+    </p>
+    -->
+
+    <a class="back" href="index.html">
+        ← ZURÜCK ZUR STARTSEITE
+    </a>
+
+</main>
+
+<footer>
+    <span>© <span id="year"></span> BESA MOTION.</span>
+    <a href="mailto:info@besamotion.de">info@besamotion.de</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+</footer>
+
+<script>
+    document.getElementById('year').textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>
